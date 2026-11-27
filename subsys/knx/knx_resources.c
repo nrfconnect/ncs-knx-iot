@@ -629,6 +629,11 @@ static void register_datapoint_resource(knx_datapoint_t *dp,
 {
 	oc_resource_t *resource = oc_new_resource(dp->path, 1);
 
+	if (resource == NULL) {
+		LOG_ERR("oc_new_resource() failed for %s", dp->path);
+		return;
+	}
+
 	oc_resource_bind_resource_type(resource, dp->dpa);
 	oc_resource_bind_dpt(resource, dp->dpt);
 	oc_resource_bind_content_type(resource, APPLICATION_CBOR, CONTENT_NONE);
@@ -649,7 +654,10 @@ static void register_datapoint_resource(knx_datapoint_t *dp,
 						dp->put_iface);
 	}
 
-	oc_add_resource(resource);
+	if (!oc_add_resource(resource)) {
+		LOG_ERR("oc_add_resource() failed for %s", dp->path);
+		(void)oc_delete_resource(resource);
+	}
 }
 
 void register_resources(void)
