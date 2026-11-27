@@ -54,7 +54,7 @@ static void actuator_update_light(size_t channel)
 
 /*
  * Identity. serialnumber and application_name are non-static because the
- * compiled libknx shell (port/zephyr/knx_shell.c) references them by name.
+ * compiled libknx shell (src/port/zephyr/knx_shell.c) references them by name.
  */
 const char sn_lower_case[] = CONFIG_KNX_SERIAL_NUMBER;
 const char application_name[] = "KNX virtual actuator (LSAB)";

@@ -72,7 +72,7 @@ void knx_swu_register(void);
 void knx_swu_running_version(oc_knx_version_info_t *version);
 void knx_swu_boot_complete(void);
 
-/* Helpers required by compiled libknx sources (port/knx_shell_commands.c). */
+/* Helpers required by compiled libknx sources (src/port/knx_shell_commands.c). */
 const char *app_get_password(void);
 const char *knx_iot_get_application_name(void);
 
