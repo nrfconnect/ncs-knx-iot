@@ -21,11 +21,11 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/settings/settings.h>
 
-#include "api/oc_knx_fp.h"
 #include "oc_api.h"
 #include "oc_core_res.h"
 #include "oc_helpers.h"
 #include "oc_knx_client.h"
+#include "oc_knx_fp.h"
 
 LOG_MODULE_REGISTER(knx_resources, LOG_LEVEL_INF);
 

@@ -17,9 +17,9 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/sys_clock.h>
 
-#include "api/oc_knx_fp.h"
 #include "oc_api.h"
 #include "oc_knx.h"
+#include "oc_knx_fp.h"
 
 LOG_MODULE_REGISTER(knx_init_read, LOG_LEVEL_INF);
 
