@@ -17,7 +17,7 @@ manifest:
       import: true
 
     - name: sdk-knx-iot-stack
-      revision: 04145969c37e4267cd3d6943939ca8812d412e21
+      revision: 9ca6c6d36c79ef80c21d4459eb9d81ae0e663760
       remote: ncs
       repo-path: sdk-knx-iot-point-api-stack
       path: modules/lib/sdk-knx-iot-stack
