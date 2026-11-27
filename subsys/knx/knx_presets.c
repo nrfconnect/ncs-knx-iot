@@ -325,7 +325,7 @@ int knx_apply_presets(const knx_preset_t *preset)
 		return ret;
 	}
 
-	oc_init_oscore_from_storage(true);
+	oc_knx_device_restart();
 
 	if (has_publisher_table) {
 		/* Re-register: the PUB table was empty during oc_main_init(). */
