@@ -121,10 +121,9 @@ static void swu_reject(void)
 	oc_swu_set_state(OC_SWU_STATE_IDLE);
 }
 
-static void swu_cb(oc_separate_response_t *response, size_t binary_size, size_t block_offset,
-		   const uint8_t *block_data, size_t block_len, void *data)
+static oc_status_t swu_cb(size_t binary_size, size_t block_offset, const uint8_t *block_data,
+			  size_t block_len, void *data)
 {
-	ARG_UNUSED(response);
 	ARG_UNUSED(binary_size);
 	ARG_UNUSED(block_offset);
 	ARG_UNUSED(block_data);
@@ -132,6 +131,8 @@ static void swu_cb(oc_separate_response_t *response, size_t binary_size, size_t 
 	ARG_UNUSED(data);
 
 	swu_reject();
+
+	return OC_STATUS_NOT_IMPLEMENTED;
 }
 
 static void swu_upgrade_cb(int defer_time, void *data)

@@ -155,8 +155,8 @@ static void download_complete(void)
 
 static oc_event_callback_retval_t swu_apply(void *data);
 
-static bool download_start(const struct swu_image *image, size_t size, const uint8_t *block,
-			   size_t block_len)
+static oc_status_t download_start(const struct swu_image *image, size_t size,
+				  const uint8_t *block, size_t block_len)
 {
 	int rc;
 
@@ -169,20 +169,20 @@ static bool download_start(const struct swu_image *image, size_t size, const uin
 	if (size == 0) {
 		LOG_ERR("The first block does not announce the package size");
 		download_fail(OC_SWU_RESULT_ERR_SUF);
-		return false;
+		return OC_STATUS_BAD_REQUEST;
 	}
 
 	if (dfu_target_img_type(block, block_len) != DFU_TARGET_IMAGE_TYPE_MCUBOOT) {
 		LOG_ERR("Package is not an MCUboot image");
 		download_fail(OC_SWU_RESULT_ERR_UPT);
-		return false;
+		return OC_STATUS_BAD_REQUEST;
 	}
 
 	rc = target_init(image, size);
 	if (rc != 0) {
 		LOG_ERR("Cannot prepare the update target for %zu bytes: %d", size, rc);
 		download_fail(OC_SWU_RESULT_ERR_FLASH);
-		return false;
+		return OC_STATUS_INTERNAL_SERVER_ERROR;
 	}
 
 	download.active = true;
@@ -196,23 +196,29 @@ static bool download_start(const struct swu_image *image, size_t size, const uin
 		LOG_INF("Download started, image version %u.%u.%u+%u, package size %zu",
 			hdr.ih_ver.iv_major, hdr.ih_ver.iv_minor, hdr.ih_ver.iv_revision,
 			hdr.ih_ver.iv_build_num, size);
-		return true;
+		return OC_STATUS_CHANGED;
 	}
 #endif
 
 	LOG_INF("Download started, package size %zu", size);
-	return true;
+	return OC_STATUS_CHANGED;
 }
 
-static void swu_cb(oc_separate_response_t *response, size_t binary_size, size_t block_offset,
-		   const uint8_t *block_data, size_t block_len, void *data)
+/* The returned status answers the block. A rejected block is not counted by
+ * the stack, and the download is aborted, so the MaC has to start it again.
+ */
+static oc_status_t swu_cb(size_t binary_size, size_t block_offset, const uint8_t *block_data,
+			  size_t block_len, void *data)
 {
-	ARG_UNUSED(response);
 	ARG_UNUSED(data);
 
-	if (block_offset == 0 &&
-	    !download_start(&app_image, binary_size, block_data, block_len)) {
-		return;
+	if (block_offset == 0) {
+		const oc_status_t status =
+			download_start(&app_image, binary_size, block_data, block_len);
+
+		if (status != OC_STATUS_CHANGED) {
+			return status;
+		}
 	}
 
 	/* The stack passes the blocks of a download in order, without gaps or repeats. */
@@ -220,13 +226,13 @@ static void swu_cb(oc_separate_response_t *response, size_t binary_size, size_t 
 		LOG_ERR("Block at %zu does not continue the download (%zu bytes, %s)",
 			block_offset, download.written, download.active ? "active" : "not started");
 		download_fail(OC_SWU_RESULT_ERR_CONN);
-		return;
+		return OC_STATUS_BAD_REQUEST;
 	}
 
 	if (block_len > download.size - download.written) {
 		LOG_ERR("Data beyond the announced package size %zu", download.size);
 		download_fail(OC_SWU_RESULT_ERR_ICF);
-		return;
+		return OC_STATUS_REQUEST_ENTITY_TOO_LARGE;
 	}
 
 	const bool last = download.written + block_len == download.size;
@@ -238,7 +244,7 @@ static void swu_cb(oc_separate_response_t *response, size_t binary_size, size_t 
 	if (rc != 0) {
 		LOG_ERR("Writing the update slot failed: %d", rc);
 		download_fail(OC_SWU_RESULT_ERR_FLASH);
-		return;
+		return OC_STATUS_INTERNAL_SERVER_ERROR;
 	}
 
 	download.written += block_len;
@@ -246,6 +252,8 @@ static void swu_cb(oc_separate_response_t *response, size_t binary_size, size_t 
 	if (last) {
 		download_complete();
 	}
+
+	return OC_STATUS_CHANGED;
 }
 
 static void apply_fail(void)
