@@ -38,5 +38,5 @@ tests:
     extra_args:
       - EXTRA_CONF_FILE=../common/overlay-knx-hardcoded.conf;../common/overlay-thread-hardcoded.conf
   samples.knx_iot.light_switch_sensor.verbose_logging:
-    required_snippets:
-      - knx-verbose-logging
+    extra_args:
+      - light_switch_sensor_SNIPPET=knx-verbose-logging

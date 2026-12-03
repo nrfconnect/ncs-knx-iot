@@ -23,5 +23,5 @@ tests:
     extra_args:
       - EXTRA_CONF_FILE=../common/overlay-thread-otshell.conf
   samples.knx_iot.certification.verbose_logging:
-    required_snippets:
-      - knx-verbose-logging
+    extra_args:
+      - certification_SNIPPET=knx-verbose-logging
