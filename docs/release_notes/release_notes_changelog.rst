@@ -10,3 +10,28 @@ The most relevant changes that are present on the main branch of the |addon|, as
 
 Changelog
 *********
+
+Added:
+
+   * KNX IoT software update with the MCUboot bootloader (:option:`CONFIG_KNX_SWU`).
+     For more information, see :ref:`knx_iot_software_update`.
+   * MCUboot to all variants of the :ref:`knx_iot_samples`, in the overwrite-only mode with LZMA2-compressed update images.
+     The partition layouts are defined in devicetree in the :file:`dts/knx_iot/` directory.
+   * The :option:`CONFIG_KNX_THREAD_AUTOSTART_COMMISSIONED` Kconfig option, which starts Thread on boot when a dataset is stored and :kconfig:option:`CONFIG_OPENTHREAD_MANUAL_START` is enabled.
+     The :file:`samples/common/overlay-thread-otshell.conf` overlay enables it.
+   * The optional ``hw_ref`` member of ``knx_identity_t``, which sets the hardware reference reported by the software update functional block (``swu/hwref``).
+
+Updated:
+
+   * The KNX IoT Point API stack to a newer revision.
+     For information about adapting applications, see the :ref:`KNX IoT migration guide <knx_iot_migration>`.
+   * The firmware version reported by the samples is now taken from the :file:`VERSION` file of each sample, so it matches the MCUboot image version.
+   * The ``knx-verbose-logging`` snippet must now be applied to the application image only, for example with ``-Dlight_switch_actuator_SNIPPET=knx-verbose-logging``.
+     A snippet passed with ``-S`` is also applied to MCUboot.
+   * The ``knx-verbose-logging`` snippet now enables link time optimization on the nRF54LC10 DK.
+   * The |addon| no longer implies the :kconfig:option:`CONFIG_NETWORKING` and :kconfig:option:`CONFIG_POSIX_API` Kconfig options.
+     This reduces flash and RAM usage of the samples.
+   * The |addon| no longer overrides the :kconfig:option:`CONFIG_OPENTHREAD_IP6_MAX_EXT_MCAST_ADDRS` Kconfig option.
+     The KNX IoT stack sizes it from the maximum number of group IDs.
+   * Reduced the thread stack sizes in the samples.
+   * The SPAKE2+ record generator script (:file:`scripts/gen_spake_record.py`) no longer depends on the KNX IoT stack sources.
