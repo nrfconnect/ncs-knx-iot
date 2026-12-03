@@ -156,13 +156,15 @@ You can build using either the |nRFVSC| or the command line.
 
          west flash --erase
 
-To enable verbose KNX stack logging for debugging, build the sample with the ``knx-verbose-logging`` snippet:
+To enable verbose KNX stack logging for debugging, apply the ``knx-verbose-logging`` snippet to the application image:
 
 .. code-block:: console
 
-   west build -b nrf54l15dk/nrf54l15/cpuapp -S knx-verbose-logging
+   west build -b nrf54l15dk/nrf54l15/cpuapp -- -Dcertification_SNIPPET=knx-verbose-logging
 
-In the |nRFVSC|, add ``-DSNIPPET=knx-verbose-logging`` to :guilabel:`Extra CMake arguments` in your build configuration.
+In the |nRFVSC|, add ``-Dcertification_SNIPPET=knx-verbose-logging`` to :guilabel:`Extra CMake arguments` in your build configuration.
+
+.. include:: /includes/configuration/snippet_application_image.txt
 
 Testing
 *******

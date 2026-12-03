@@ -1,0 +1,4 @@
+.. note::
+   The sample is built with `Sysbuild`_ and includes the MCUboot bootloader image.
+   A snippet passed with ``west build -S`` or ``-DSNIPPET`` is applied to every image in the build, including MCUboot.
+   Prefix the ``SNIPPET`` variable with the application image name, which is the name of the sample directory, to apply the snippet only to the application image.

@@ -17,6 +17,7 @@
 .. _`DK Buttons and LEDs`: https://docs.nordicsemi.com/bundle/ncs-|ncs_version|/page/nrf/libraries/others/dk_buttons_and_leds.html
 .. _`Logging`: https://docs.nordicsemi.com/bundle/ncs-|ncs_version|/page/zephyr/services/logging/index.html
 .. _`Kernel API`: https://docs.nordicsemi.com/bundle/ncs-|ncs_version|/page/zephyr/kernel/services/index.html
+.. _`Sysbuild`: https://docs.nordicsemi.com/bundle/ncs-|ncs_version|/page/zephyr/build/sysbuild/index.html
 
 .. ### Thread and OpenThread documentation
 
