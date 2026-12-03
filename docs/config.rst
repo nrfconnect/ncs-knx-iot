@@ -18,5 +18,5 @@ KNX IoT stack configuration options
 
 The KNX IoT stack provides the following Kconfig options for tuning its protocol support, table sizes, networking, security, and logging.
 
-.. options-from-kconfig:: ../modules/lib/sdk-knx-iot-stack/zephyr/Kconfig
+.. options-from-kconfig:: ../modules/lib/knx-iot-point-api-stack/zephyr/Kconfig
    :show-type:

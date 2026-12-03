@@ -16,8 +16,7 @@ manifest:
       revision: v3.4.1
       import: true
 
-    - name: sdk-knx-iot-stack
-      revision: 9ca6c6d36c79ef80c21d4459eb9d81ae0e663760
-      remote: ncs
-      repo-path: sdk-knx-iot-point-api-stack
-      path: modules/lib/sdk-knx-iot-stack
+    - name: knx-iot-point-api-stack
+      revision: 99df617c4267c0f7052316d4c61d721dd08120d9
+      url: https://gitlab.knx.org/public-projects/knx-iot-point-api/knx-iot-point-api-stack
+      path: modules/lib/knx-iot-point-api-stack
