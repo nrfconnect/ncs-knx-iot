@@ -29,9 +29,15 @@ Updated:
    * The ``knx-verbose-logging`` snippet must now be applied to the application image only, for example with ``-Dlight_switch_actuator_SNIPPET=knx-verbose-logging``.
      A snippet passed with ``-S`` is also applied to MCUboot.
    * The ``knx-verbose-logging`` snippet now enables link time optimization on the nRF54LC10 DK.
-   * The |addon| no longer implies the :kconfig:option:`CONFIG_NETWORKING` and :kconfig:option:`CONFIG_POSIX_API` Kconfig options.
-     This reduces flash and RAM usage of the samples.
+   * Reduced the memory usage of the :ref:`knx_iot_samples`.
+     Compared to v0.7.0, the application images use 31 to 39 KB less flash memory and 21 to 28 KB less RAM, depending on the sample and the build type.
+     For the current values, see :ref:`knx_iot_memory`.
+     The reduction comes from the following changes:
+
+     * The |addon| no longer implies the :kconfig:option:`CONFIG_NETWORKING` and :kconfig:option:`CONFIG_POSIX_API` Kconfig options.
+       The KNX IoT stack uses the OpenThread UDP API directly, so the Zephyr networking stack and the POSIX API are not needed.
+     * Reduced the stack sizes of the KNX, shell, and logging threads in the samples.
+
    * The |addon| no longer overrides the :kconfig:option:`CONFIG_OPENTHREAD_IP6_MAX_EXT_MCAST_ADDRS` Kconfig option.
      The KNX IoT stack sizes it from the maximum number of group IDs.
-   * Reduced the thread stack sizes in the samples.
    * The SPAKE2+ record generator script (:file:`scripts/gen_spake_record.py`) no longer depends on the KNX IoT stack sources.
