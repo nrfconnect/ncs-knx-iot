@@ -9,13 +9,60 @@
 
 This page describes the changes required to migrate your application between |addon| versions.
 
-Updating from |addon| v0.1.0
-****************************
+Migrating from |addon| v0.7.0 to v1.0.0
+***************************************
+
+Software update and MCUboot
+===========================
+
+The samples are now built with MCUboot through sysbuild, and :option:`CONFIG_KNX_SWU` is enabled by default when MCUboot is enabled.
+If your application is based on a sample, apply the following changes:
+
+* Add a :file:`sysbuild.conf` file and the :file:`sysbuild/mcuboot/` configuration, as done in the samples.
+* Include the partition layout for your SoC from the :file:`dts/knx_iot/` directory in your board overlay, or define your own layout with ``boot_partition``, ``slot0_partition``, ``slot1_partition``, and ``storage_partition``.
+* Add a :file:`VERSION` file to your application.
+  The integration library reports the firmware version from it, so the version reported by the device matches the MCUboot image version.
+* For production, set ``SB_CONFIG_BOOT_SIGNATURE_KEY_FILE`` to your own signing key.
+
+Snippets
+========
+
+Snippets passed with ``west build -S`` or ``-DSNIPPET`` are applied to every image in the sysbuild build, including MCUboot.
+Apply application snippets, such as ``knx-verbose-logging``, with the image-specific variable instead, for example ``-Dlight_switch_actuator_SNIPPET=knx-verbose-logging``.
+
+Kconfig changes
+===============
+
+* The |addon| no longer implies :kconfig:option:`CONFIG_NETWORKING` and :kconfig:option:`CONFIG_POSIX_API`.
+  Enable them in your application configuration if your application uses the Zephyr networking stack or the POSIX API.
+* The |addon| no longer sets the default value of :kconfig:option:`CONFIG_OPENTHREAD_IP6_MAX_EXT_MCAST_ADDRS`.
+  Remove the option from your configuration to use the KNX IoT stack default, which is derived from the maximum number of group IDs.
+* With :kconfig:option:`CONFIG_OPENTHREAD_MANUAL_START`, enable :option:`CONFIG_KNX_THREAD_AUTOSTART_COMMISSIONED` to start Thread on boot with a stored dataset.
 
 Stack API changes
 =================
 
-Applications that call the `KNX IoT Point API Stack`_ directly must review the following changes:
+Applications that call the `KNX IoT Point API Stack`_ directly must consider the following changes:
+
+* ``SERIAL_NUM_SIZE`` was replaced by ``SN_STR_LEN_MAX``.
+* The stack sets the default ``knx-<serial number>`` host name, and ``oc_set_hostname_cb()`` was removed.
+* ``knx_dns_sd_update_service()`` takes the device information as a parameter.
+* The application must define ``knx_iot_get_application_name()`` and register the software update callbacks.
+  The integration library does both.
+* The hardware version is stored by pointer and must stay valid for the lifetime of the device.
+* ``oc_init_oscore_from_storage()`` is no longer public.
+* ``oc_add_resource()`` reports whether the stack accepted the resource.
+* The software update block callback no longer takes a response handle and returns the CoAP status that answers the block.
+* The ``KNX_IOT_STACK_SPAKE_RECORD_GENERATOR`` CMake variable was removed.
+  Use ``KNX_IOT_SPAKE_RECORD_GENERATOR``.
+
+Migrating from |addon| v0.1.0 to v0.7.0
+***************************************
+
+Stack API changes
+=================
+
+Applications that call the `KNX IoT Point API Stack`_ directly must consider the following changes:
 
 * ``oc_core_set_device()`` was replaced by individual identity and version setters.
   Version setters now take a pointer to an ``oc_knx_version_info_t`` structure.
