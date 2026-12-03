@@ -234,6 +234,8 @@ After commissioning both devices with ETS as described in the :ref:`knx_iot_quic
 
 If you use the nRF54L15 TAG as the sensor, wait until the RGB LED flashes green, and then press the button to toggle **LED 2** on the actuator kit.
 
+To test a software update of the sample, see :ref:`knx_iot_swu_testing`.
+
 Dependencies
 ************
 

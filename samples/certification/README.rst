@@ -178,6 +178,8 @@ To prepare the device for the certification tests, complete the following steps:
 
 #. Run the KNX IoT certification test template in EITT.
 
+To test a software update of the sample, see :ref:`knx_iot_swu_testing`.
+
 Dependencies
 ************
 

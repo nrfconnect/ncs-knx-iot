@@ -181,6 +181,8 @@ After commissioning both devices with ETS as described in the :ref:`knx_iot_quic
 #. Press **Button 2** on the sensor kit to turn on **LED 2** on the actuator kit, and then reset the actuator kit.
 #. Observe that **LED 2** on the actuator kit lights up again after the actuator restarts.
 
+To test a software update of the sample, see :ref:`knx_iot_swu_testing`.
+
 Dependencies
 ************
 
