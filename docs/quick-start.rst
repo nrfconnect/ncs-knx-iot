@@ -8,7 +8,7 @@ Quick start guide
    :depth: 2
 
 This guide demonstrates the basic KNX IoT workflow using the |addon| for the |NCS|.
-It guides you through programming the light switch samples, joining them to a Thread network, commissioning them, and testing the communication between them.
+It guides you through programming the light switch samples, joining them to a Thread network, commissioning them, testing the communication between them, and updating their software.
 You can commission the samples with the `ETS tool`_ or, as an alternative to ETS, with the `KNX IoT Point API Configuration Client`_.
 
 Overview
@@ -249,6 +249,95 @@ The actuator stores the light state and restores it after a reboot.
    The read request is answered only by a device whose group object on the same group address has the Read (R) flag set, for example the status group object of an actuator.
    If no device answers, the actuator keeps its stored light state.
 
+.. _knx_iot_swu_testing:
+
+Update the device software
+**************************
+
+The samples are built with the MCUboot bootloader and support KNX IoT software update.
+The following steps update the sensor to a new version over the Thread network.
+You can update the actuator in the same way.
+For how a software update works, see :ref:`knx_iot_swu`.
+
+Build the update image
+======================
+
+To build the update image, complete the following steps:
+
+#. In the :file:`samples/light_switch_sensor/VERSION` file, increase the version, for example by incrementing ``PATCHLEVEL``.
+   The new version lets you check that the update was applied.
+#. Build the sensor sample again, but do not flash it:
+
+   .. code-block:: console
+
+      west build -d build/sensor samples/light_switch_sensor
+
+   In the |nRFVSC|, build the sensor build configuration again.
+   The signed update image is :file:`build/sensor/light_switch_sensor/zephyr/zephyr.signed.bin`.
+
+Update the device
+=================
+
+To transfer the update image to the sensor and apply it, complete the following steps:
+
+.. tabs::
+
+   .. group-tab:: ETS
+
+      ETS accepts only KNX firmware packages with a signed manifest.
+      For how to create and sign a package from the update image, see the `KNX firmware update documentation`_.
+      For how to update the sensor with the signed package, see `ETS native firmware updates`_.
+
+   .. group-tab:: Configuration client
+
+      Replace ``<addon_path>`` with the path to the |addon| directory.
+
+      #. From the |addon| directory, create a KNX firmware package from the update image with the :file:`scripts/make_knxfwp.py` script:
+
+         .. code-block:: console
+
+            python3 scripts/make_knxfwp.py build/sensor/light_switch_sensor/zephyr/zephyr.signed.bin \
+              build/sensor.knxfwp <new_version>
+
+         Replace ``<new_version>`` with the new version from the :file:`VERSION` file, in the ``VERSION_MAJOR.VERSION_MINOR.PATCHLEVEL.VERSION_TWEAK`` format.
+         The script creates the :file:`Manifest.xml` file of the package and calculates the hash of the update image.
+         Its default manufacturer ID (``250``) and hardware reference (``00FA000102030405``) match the light switch samples.
+         For the package format and the values for the other samples, see :ref:`knx_iot_swu_package`.
+         To list all options of the script, run it with ``--help``.
+
+         .. caution::
+            The :file:`scripts/make_knxfwp.py` script is intended for testing and development only.
+            It creates an unsigned package with development default values.
+            Do not use it to create software packages for production devices.
+            ETS does not accept the unsigned package.
+
+      #. From the root directory of the configuration client repository, transfer the package to the sensor:
+
+         .. code-block:: console
+
+            poetry run knxiotclient update-firmware -sn 00fa10020700 \
+              --security-file "data/projects/default-project/oscore_contexts/Project Security.csv" \
+              --firmware <addon_path>/build/sensor.knxfwp
+
+         The client checks that the hardware reference of the package matches the sensor, and writes the update image to the sensor in blocks.
+         When the transfer completes, the client prints the pending firmware version, which is the new version.
+
+      #. From the same directory, apply the update:
+
+         .. code-block:: console
+
+            poetry run knxiotclient activate-firmware -sn 00fa10020700 \
+              --security-file "data/projects/default-project/oscore_contexts/Project Security.csv"
+
+         The sensor reboots, and MCUboot verifies and installs the new image.
+         The client waits until the sensor is reachable again and prints the active firmware version.
+
+      For all options of the software update commands, see the `KNX IoT Point API Configuration Client CLI reference`_.
+
+After the update, the sensor logs ``Software update applied`` and reports the new firmware version.
+The sensor keeps its Thread network and KNX configuration, so you do not need to commission it again.
+To check that it still works, repeat the steps in `Test the network`_.
+
 Next steps
 **********
 
@@ -260,6 +349,7 @@ After you complete this quick start guide, we recommend that you get familiar wi
   * :ref:`knx_iot_commissioning`
   * :ref:`knx_iot_group_communication`
   * :ref:`knx_iot_security`
+  * :ref:`knx_iot_swu`
 
 * If you want to start configuring the samples:
 

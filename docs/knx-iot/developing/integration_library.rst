@@ -62,6 +62,8 @@ Software update
 The integration library implements the KNX IoT software update (``swu``) functional block on top of the `MCUboot`_ bootloader.
 It is enabled with the :option:`CONFIG_KNX_SWU` Kconfig option, which is enabled by default when the application is built with MCUboot.
 Without MCUboot, the device rejects every software update block.
+For an overview of KNX IoT software update, see :ref:`knx_iot_swu`.
+To test a software update with the samples, see :ref:`knx_iot_swu_testing`.
 
 A software update is handled as follows:
 

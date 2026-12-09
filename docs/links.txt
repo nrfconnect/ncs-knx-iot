@@ -41,6 +41,9 @@
 .. _`KNX Association`: https://www.knx.org/
 .. _`What is KNX`: https://www.knx.org/knx-en/for-professionals/What-is-KNX/A-brief-introduction/
 .. _`ETS tool`: https://www.knx.org/what-ets
+.. _`KNX firmware update documentation`: https://support.knx.org/hc/en-us/sections/37451289964306-Firmware-Update
+.. _`KNX firmware package file format specification`: https://support.knx.org/hc/en-us/articles/33193519830674-Firmware-Package-File-Format-Specification
+.. _`ETS native firmware updates`: https://support.knx.org/hc/en-us/articles/33563655068818-Native-Firmware-Updates
 .. _`KNX IoT documentation`: https://buildwithknxiot.knx.org/public-projects/knx-iot-docs/
 .. _`KNX IoT Point API Stack`: https://buildwithknxiot.knx.org/public-projects/knx-iot-docs/pointapi/introduction/
 .. _`KNX IoT device profile`: https://buildwithknxiot.knx.org/public-projects/knx-iot-docs/pointapi/stack-device-profile/
