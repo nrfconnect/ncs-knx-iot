@@ -25,6 +25,7 @@ Use ETS **6.4 or later** with compatible product entries for your application.
 ETS identifies devices by serial number (:option:`CONFIG_KNX_SERIAL_NUMBER`), so each device in the same project needs a unique serial number.
 For commissioning steps, including the device onboarding QR code, see :ref:`knx_iot_quickstart` and :ref:`knx_iot_addon_commissioning`.
 To commission the samples without ETS, use the :ref:`knx_iot_tools_configuration_client`.
+ETS can also update the software of KNX IoT devices with KNX firmware packages (see `ETS native firmware updates`_).
 
 .. _knx_iot_tools_eitt:
 
@@ -53,7 +54,7 @@ This makes it useful for automated integration checks, lab setups, and early val
 
 The source code, setup steps, and example command sequences are in the `KNX IoT Point API Configuration Client`_ repository.
 For a walkthrough of the commissioning flow with the KNX IoT Point API demo devices, see the `KNX IoT Python client example`_.
-To commission the light switch samples with the client, see the :ref:`knx_iot_quickstart`.
+For the commissioning and software update steps for the light switch samples, see :ref:`knx_iot_quickstart`.
 
 KNX IoT over Thread tools
 *************************
