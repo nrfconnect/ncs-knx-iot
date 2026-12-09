@@ -15,6 +15,7 @@ Added:
 
    * KNX IoT software update with the MCUboot bootloader (:option:`CONFIG_KNX_SWU`).
      For more information, see :ref:`knx_iot_software_update`.
+   * The :file:`scripts/make_knxfwp.py` script, which creates KNX firmware packages (:file:`.knxfwp`) for testing software update with the KNX IoT Point API Configuration Client during development.
    * MCUboot to all variants of the :ref:`knx_iot_samples`, in the overwrite-only mode with LZMA2-compressed update images.
      The partition layouts are defined in devicetree in the :file:`dts/knx_iot/` directory.
    * The :option:`CONFIG_KNX_THREAD_AUTOSTART_COMMISSIONED` Kconfig option, which starts Thread on boot when a dataset is stored and :kconfig:option:`CONFIG_OPENTHREAD_MANUAL_START` is enabled.
