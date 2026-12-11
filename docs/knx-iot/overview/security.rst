@@ -35,7 +35,7 @@ Before two parties can use OSCORE, they need a shared security context.
 KNX IoT establishes the first context with Password Authenticated Session Establishment (PASE), built on the SPAKE2+ protocol (`RFC 9383`_).
 
 SPAKE2+ lets a commissioning tool and a device derive a strong shared key from a device password (for example, from a label or QR code) without ever sending the password over the air, and it provides mutual authentication.
-This bootstraps the secure session that the Management and Commissioning Client (MaC) uses to install long-lived credentials during commissioning (see :ref:`knx_iot_commissioning`).
+This bootstraps the secure session that the Management Client (MaC) uses to install long-lived credentials during commissioning (see :ref:`knx_iot_commissioning`).
 
 Access control
 **************

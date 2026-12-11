@@ -17,7 +17,7 @@ common:
   tags:
     - ci_build
 tests:
-  # Default: ETS commissioning + automatic Thread Joiner.
+  # Default: MaC commissioning + automatic Thread Joiner.
   samples.knx_iot.light_switch_actuator: {}
   samples.knx_iot.light_switch_actuator.release:
     extra_args:

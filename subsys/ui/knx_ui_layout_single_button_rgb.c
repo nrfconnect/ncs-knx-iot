@@ -75,7 +75,7 @@ BUILD_ASSERT(LED_RED != 0 && LED_GREEN != 0 && LED_BLUE != 0,
  * With hardcoded KNX commissioning the device is commissioned as soon as it
  * attaches, so the Thread factory reset is reachable only from here.
  */
-#if defined(CONFIG_KNX_ETS_COMMISSIONING)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING)
 #define COMMISSIONED_LONG_ACTION KNX_UI_ACTION_KNX_FACTORY_RESET
 #else
 #define COMMISSIONED_LONG_ACTION KNX_UI_ACTION_THREAD_FACTORY_RESET

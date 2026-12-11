@@ -1,26 +1,27 @@
 .. _knx_iot_quickstart:
 
-Quick start guide with ETS
-##########################
+Quick start guide
+#################
 
 .. contents::
    :local:
    :depth: 2
 
-This guide demonstrates the basic KNX IoT workflow using the |addon| for the |NCS| and the `ETS tool`_.
-It guides you through programming the light switch samples, joining them to a Thread network, commissioning them with ETS, and testing the communication between them.
+This guide demonstrates the basic KNX IoT workflow using the |addon| for the |NCS|.
+It guides you through programming the light switch samples, joining them to a Thread network, commissioning them, and testing the communication between them.
+You can commission the samples with the `ETS tool`_ or, as an alternative to ETS, with the `KNX IoT Point API Configuration Client`_.
 
 Overview
 ********
 
-As part of this guide, you are going to program two KNX IoT samples onto two development kits, attach both devices to a Thread network, and use ETS to link them so that one device controls the other.
+As part of this guide, you are going to program two KNX IoT samples onto two development kits, attach both devices to a Thread network, and use a commissioning tool to link them so that one device controls the other.
 
-Each sample uses its default configuration, which enables the OpenThread Joiner and ETS commissioning, and has a clearly defined role:
+Each sample uses its default configuration, which enables the OpenThread Joiner and KNX commissioning by a Management Client (MaC), and has a clearly defined role:
 
 * :ref:`knx_iot_light_switch_sensor_sample` implements the Light Switching Sensor Basic (LSSB) functional block and transmits switch on/off messages when you press its buttons.
 * :ref:`knx_iot_light_switch_actuator_sample` implements the Light Switching Actuator Basic (LSAB) functional block and switches its loads, shown on LEDs, in response to messages from the sensor.
 
-ETS acts as the Management and Commissioning Client and reaches the devices through a Thread Border Router.
+The commissioning tool acts as the MaC and reaches the devices through a Thread Border Router.
 For an overview of the protocol flow, see :ref:`knx_iot_commissioning`.
 
 Requirements
@@ -31,13 +32,31 @@ Before you start, make sure you have set up the |addon| as described in :ref:`kn
 You also need:
 
 * Two supported development kits, one for each sample.
-* `ETS tool`_ version 6.4 or later, with compatible product entries for the light switch actuator and sensor.
-  You can find these entries in the ETS :guilabel:`Catalog` under :guilabel:`KNX Association` -> :guilabel:`KNX Virtual` -> :guilabel:`IoT Demo Sensor/Actuator`, or download them from the `KNX IoT virtual LSxB product entry`_.
-* A Thread Border Router that makes the Thread network reachable from the ETS host.
+* A Thread Border Router that makes the Thread network reachable from the host that runs the commissioning tool.
   This guide uses an OpenThread Border Router (OTBR), but another Border Router can be used.
 
-The product entry uses manufacturer code ``0x00FA``, which is assigned to the KNX Association.
-The samples use this code for demonstration purposes.
+You also need one of the following commissioning tools:
+
+.. tabs::
+
+   .. group-tab:: ETS
+
+      * `ETS tool`_ version 6.4 or later, with compatible product entries for the light switch actuator and sensor.
+        You can find these entries in the ETS :guilabel:`Catalog` under :guilabel:`KNX Association` -> :guilabel:`KNX Virtual` -> :guilabel:`IoT Demo Sensor/Actuator`, or download them from the `KNX IoT virtual LSxB product entry`_.
+
+   .. group-tab:: Configuration Client
+
+      * The `KNX IoT Point API Configuration Client`_, with Python 3.12 or later and `Poetry`_.
+        Clone the repository and install the client from its root directory:
+
+        .. code-block:: console
+
+           poetry install
+
+        The host that runs the client must be able to discover the devices with mDNS, which the Border Router advertises on the adjacent network.
+
+The samples use manufacturer code ``0x00FA``, which is assigned to the KNX Association, for demonstration purposes.
+The ETS product entry uses the same code.
 The following serial numbers identify the devices:
 
 .. list-table::
@@ -52,7 +71,8 @@ The following serial numbers identify the devices:
      - ``00fa10020700``
 
 The serial number is set with the :option:`CONFIG_KNX_SERIAL_NUMBER` Kconfig option.
-ETS identifies devices by serial number, so if you add more than one device of the same sample to the ETS project, set a unique serial number for each of them.
+ETS and the Configuration Client identify devices by serial number, so if you commission more than one device of the same sample, set a unique serial number for each of them.
+The example project files of the Configuration Client match the default serial numbers and the default SPAKE2+ password (:option:`CONFIG_KNX_IOT_PASSWORD`) of the samples.
 
 You can also use the nRF54L15 TAG for the sensor.
 The TAG has a single button and an RGB LED.
@@ -122,29 +142,92 @@ If the Commissioner authorization expires before the device joins, repeat the au
 
 .. note::
 
-   ETS requires the samples to be attached to a Thread network that is reachable from the ETS host.
+   The commissioning tool requires the samples to be attached to a Thread network that is reachable from its host.
    Thread commissioning is not required if you provision the Thread Operational Dataset manually.
    For the available Thread configuration overlays, see the Configuration section of the sample pages.
 
-Commission the devices with ETS
-*******************************
+Commission the devices
+**********************
 
 After both devices have attached to the Thread network, complete the following steps:
 
-#. Create an ETS project and add an IoT line.
-#. Add the actuator and sensor product entries to the line.
-#. Read each device's onboarding QR string from its shell:
+.. tabs::
 
-   .. code-block:: console
+   .. group-tab:: ETS
 
-      knx_iot qr_code
+      #. Create an ETS project and add an IoT line.
+      #. Add the actuator and sensor product entries to the line.
+      #. Read each device's onboarding QR string from its shell:
 
-#. Enter the corresponding QR string in ETS when prompted for the device certificate.
-#. Link the switch and status group objects of the sensor and actuator.
-#. In the ETS topology view, right-click each device and select :guilabel:`Download` > :guilabel:`Download All`.
-#. Press **Button 1** to enable programming mode or select an option to program the device via the serial number.
-   **LED 1** blinks while programming mode is active.
-   You can also enable programming mode from the shell with ``knx_iot pm 1``.
+         .. code-block:: console
+
+            knx_iot qr_code
+
+      #. Enter the corresponding QR string in ETS when prompted for the device certificate.
+      #. Link the switch and status group objects of the sensor and actuator.
+      #. In the ETS topology view, right-click each device and select :guilabel:`Download` > :guilabel:`Download All`.
+      #. Press **Button 1** to enable programming mode or select an option to program the device via the serial number.
+         **LED 1** blinks while programming mode is active.
+         You can also enable programming mode from the shell with ``knx_iot pm 1``.
+
+   .. group-tab:: Configuration Client
+
+      Run the following commands from the root directory of the Configuration Client repository.
+      The commands use the example project files in the :file:`data/projects/default-project` directory, which are prepared for the light switch samples.
+
+      #. Discover the devices:
+
+         .. code-block:: console
+
+            poetry run knxiotclient discover
+
+         Make sure that the output lists the sensor and the actuator by their serial numbers.
+
+      #. Onboard each device and assign its Individual Address:
+
+         For the sensor:
+
+         .. code-block:: console
+
+            poetry run knxiotclient configure-ia -sn 00fa10020700 \
+              --security-file "data/projects/default-project/oscore_contexts/Project Security.csv" \
+              --barcode-file data/projects/default-project/barcodes/DeviceBarcodes.txt
+
+         For the actuator:
+
+         .. code-block:: console
+
+            poetry run knxiotclient configure-ia -sn 00fa10020900 \
+              --security-file "data/projects/default-project/oscore_contexts/Project Security.csv" \
+              --barcode-file data/projects/default-project/barcodes/DeviceBarcodes.txt
+
+         The ``configure-ia`` command takes the SPAKE2+ password from the barcode file and runs the PASE handshake.
+         It then installs the OSCORE tool key from the :file:`Project Security.csv` file and assigns the Individual Address ``3.2.11`` to the sensor and ``3.2.12`` to the actuator.
+         The command addresses the device by its serial number, so programming mode is not needed.
+
+      #. Download the application configuration to each device:
+
+         For the sensor:
+
+         .. code-block:: console
+
+            poetry run knxiotclient configure-ap -sn 00fa10020700 \
+              --security-file "data/projects/default-project/oscore_contexts/Project Security.csv" \
+              --config-file data/projects/default-project/devices/configure_ap_3211_lssb.csv
+
+         For the actuator:
+
+         .. code-block:: console
+
+            poetry run knxiotclient configure-ap -sn 00fa10020900 \
+              --security-file "data/projects/default-project/oscore_contexts/Project Security.csv" \
+              --config-file data/projects/default-project/devices/configure_ap_3212_lsab.csv
+
+         The ``configure-ap`` command writes the group object, recipient, and publisher tables and installs the group OSCORE keys.
+         The configuration links the first channel of both devices with group addresses ``2/3/4`` and ``2/3/5``, and the second channel with group addresses ``2/3/6`` and ``2/3/7``.
+
+      If you change the serial number or the SPAKE2+ password of a sample, update the barcode file and the configuration files to match.
+      For all commands and options, and for generating configuration files from an ETS project export, see the `KNX IoT Point API Configuration Client CLI reference`_.
 
 After commissioning, **LED 1** remains on.
 
@@ -155,7 +238,7 @@ After commissioning both devices, test the interaction between them:
 
 1. Press **Button 2** on the development kit programmed with the sensor sample to turn on the actuator's **LED 2**.
 #. Press **Button 2** on the sensor again to turn off the actuator's **LED 2**.
-#. If you linked the second channel in ETS, repeat the previous steps with **Button 3** on the sensor and **LED 3** on the actuator.
+#. If you linked the second channel, repeat the previous steps with **Button 3** on the sensor and **LED 3** on the actuator.
 
 The actuator stores the light state and restores it after a reboot.
 

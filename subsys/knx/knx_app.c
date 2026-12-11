@@ -67,7 +67,7 @@ static struct {
 	atomic_t thread_factory_reset_pending;
 	struct k_sem thread_factory_reset_sem;
 	atomic_t network_state_pending;
-#if defined(CONFIG_KNX_ETS_COMMISSIONING)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING)
 	atomic_t knx_factory_reset_pending;
 	atomic_t pm_toggle_pending;
 #if defined(CONFIG_KNX_PROGRAMMING_MODE_AUTOSTART)
@@ -99,7 +99,7 @@ static void knx_post_action(atomic_t *pending)
 	signal_event_loop();
 }
 
-#if defined(CONFIG_KNX_ETS_COMMISSIONING)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING)
 static void knx_set_programming_mode(bool enabled)
 {
 	oc_knx_device_set_programming_mode(enabled);
@@ -109,7 +109,7 @@ static void knx_set_programming_mode(bool enabled)
 }
 #endif
 
-#if defined(CONFIG_KNX_ETS_COMMISSIONING) && defined(CONFIG_KNX_PROGRAMMING_MODE_AUTOSTART)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING) && defined(CONFIG_KNX_PROGRAMMING_MODE_AUTOSTART)
 static void knx_pm_autostart_timer_expiry(struct k_timer *timer)
 {
 	ARG_UNUSED(timer);
@@ -271,7 +271,7 @@ void knx_app_set_work_handler(knx_lifecycle_cb_t handler)
 	knx_ctx.work_handler = handler;
 }
 
-#if defined(CONFIG_KNX_ETS_COMMISSIONING)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING)
 /* Request a programming-mode toggle on the KNX thread. */
 static void knx_request_pm_toggle(void)
 {
@@ -311,7 +311,7 @@ static void knx_knx_factory_reset(void)
 	oc_knx_device_reset(RESET_TO_DEFAULT_STATE);
 	knx_datapoints_factory_reset();
 }
-#endif /* CONFIG_KNX_ETS_COMMISSIONING */
+#endif /* CONFIG_KNX_MAC_COMMISSIONING */
 
 static void knx_request_thread_factory_reset(void)
 {
@@ -378,7 +378,7 @@ static void knx_process_pending_actions(void)
 		knx_start_thread_joiner();
 	}
 
-#if defined(CONFIG_KNX_ETS_COMMISSIONING)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING)
 	if (atomic_cas(&knx_ctx.pm_toggle_pending, 1, 0)) {
 		knx_toggle_programming_mode();
 	}
@@ -392,7 +392,7 @@ static void knx_process_pending_actions(void)
 	if (atomic_cas(&knx_ctx.thread_factory_reset_pending, 1, 0)) {
 		knx_thread_factory_reset();
 	}
-#if defined(CONFIG_KNX_ETS_COMMISSIONING)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING)
 	if (atomic_cas(&knx_ctx.knx_factory_reset_pending, 1, 0)) {
 		knx_knx_factory_reset();
 #if defined(CONFIG_DK_LIBRARY)
@@ -404,7 +404,7 @@ static void knx_process_pending_actions(void)
 
 static void knx_on_network_ready(const knx_device_t *dev)
 {
-#if defined(CONFIG_KNX_ETS_COMMISSIONING) && defined(CONFIG_KNX_PROGRAMMING_MODE_AUTOSTART)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING) && defined(CONFIG_KNX_PROGRAMMING_MODE_AUTOSTART)
 	knx_autostart_programming_mode();
 #endif
 
@@ -503,7 +503,7 @@ int knx_app_start(void)
 	atomic_set(&knx_ctx.thread_factory_reset_pending, 0);
 	k_sem_init(&knx_ctx.thread_factory_reset_sem, 0, 1);
 	atomic_set(&knx_ctx.network_state_pending, 0);
-#if defined(CONFIG_KNX_ETS_COMMISSIONING)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING)
 	atomic_set(&knx_ctx.knx_factory_reset_pending, 0);
 	atomic_set(&knx_ctx.pm_toggle_pending, 0);
 #if defined(CONFIG_KNX_PROGRAMMING_MODE_AUTOSTART)
@@ -513,7 +513,7 @@ int knx_app_start(void)
 #endif
 	k_sem_init(&knx_ctx.event_sem, 0, 1);
 
-#if defined(CONFIG_KNX_ETS_COMMISSIONING)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING)
 	oc_set_programming_mode_cb(knx_programming_mode_cb, NULL);
 #endif
 
@@ -549,7 +549,7 @@ int knx_app_start(void)
 	const struct knx_board_system_handlers system_handlers = {
 		.thread_joiner = knx_request_thread_joiner,
 		.thread_factory_reset = knx_request_thread_factory_reset,
-#if defined(CONFIG_KNX_ETS_COMMISSIONING)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING)
 		.programming_mode = knx_request_pm_toggle,
 		.knx_factory_reset = knx_request_knx_factory_reset,
 #endif

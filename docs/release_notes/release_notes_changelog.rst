@@ -41,3 +41,5 @@ Updated:
    * The |addon| no longer overrides the :kconfig:option:`CONFIG_OPENTHREAD_IP6_MAX_EXT_MCAST_ADDRS` Kconfig option.
      The KNX IoT stack sizes it from the maximum number of group IDs.
    * The SPAKE2+ record generator script (:file:`scripts/gen_spake_record.py`) no longer depends on the KNX IoT stack sources.
+   * Renamed the ``CONFIG_KNX_ETS_COMMISSIONING`` Kconfig option to :option:`CONFIG_KNX_MAC_COMMISSIONING`.
+     For more information, see the :ref:`KNX IoT migration guide <knx_iot_migration>`.

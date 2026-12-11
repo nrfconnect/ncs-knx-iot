@@ -38,6 +38,9 @@ Kconfig changes
 * The |addon| no longer sets the default value of :kconfig:option:`CONFIG_OPENTHREAD_IP6_MAX_EXT_MCAST_ADDRS`.
   Remove the option from your configuration to use the KNX IoT stack default, which is derived from the maximum number of group IDs.
 * With :kconfig:option:`CONFIG_OPENTHREAD_MANUAL_START`, enable :option:`CONFIG_KNX_THREAD_AUTOSTART_COMMISSIONED` to start Thread on boot with a stored dataset.
+* The ``CONFIG_KNX_ETS_COMMISSIONING`` Kconfig option was renamed to :option:`CONFIG_KNX_MAC_COMMISSIONING`.
+  The option is still the default commissioning method.
+  If your application configuration or source code refers to the old name, replace it with the new one.
 
 Stack API changes
 =================

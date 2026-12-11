@@ -180,7 +180,7 @@ static enum knx_ui_state ui_state_derive(void)
 		return KNX_UI_STATE_DOWN;
 	}
 
-#if defined(CONFIG_KNX_ETS_COMMISSIONING)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING)
 	bool programming = oc_knx_device_in_programming_mode();
 
 	if (oc_core_get_device_info()->ia != 0xFFFF) {

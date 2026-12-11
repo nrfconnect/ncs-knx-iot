@@ -36,14 +36,15 @@ if KNX_IOT_ADD_ON
 
 choice KNX_COMMISSIONING
 	prompt "KNX commissioning method"
-	default KNX_ETS_COMMISSIONING
+	default KNX_MAC_COMMISSIONING
 	help
 	  Select how KNX configuration is applied.
 
-config KNX_ETS_COMMISSIONING
-	bool "ETS commissioning"
+config KNX_MAC_COMMISSIONING
+	bool "MaC commissioning"
 	help
-	  Configure the device from ETS over Thread.
+	  Configure the device over Thread from a Management Client (MaC),
+	  such as ETS or the KNX IoT Point API Configuration Client.
 
 config KNX_HARDCODED_COMMISSIONING
 	bool "Hardcoded commissioning"
@@ -92,8 +93,9 @@ config KNX_SERIAL_NUMBER
 	string "KNX serial number"
 	help
 	  KNX serial number of the device: 12 lower-case hexadecimal characters,
-	  starting with the manufacturer ID. ETS identifies devices by serial
-	  number, so each device commissioned in the same ETS project needs a
+	  starting with the manufacturer ID. A Management Client (MaC), such as
+	  ETS or the KNX IoT Point API Configuration Client, identifies devices
+	  by serial number, so each device in the same installation needs a
 	  unique value. The serial number also forms the onboarding QR code and
 	  the DNS-SD hostname.
 
@@ -102,7 +104,7 @@ config KNX_PROGRAMMING_MODE_AUTOSTART
 	help
 	  Enable KNX programming mode after an uncommissioned device joins the
 	  Thread network. Programming mode is automatically disabled after the
-	  configured timeout or when ETS clears it.
+	  configured timeout or when the MaC clears it.
 
 config KNX_PROGRAMMING_MODE_AUTOSTART_TIMEOUT_MINUTES
 	int "Programming mode autostart timeout (minutes)"

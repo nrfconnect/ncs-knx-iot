@@ -46,10 +46,10 @@ For more information, see :ref:`knx_iot_read_on_init`.
 Commissioning
 =============
 
-The default configuration uses the OpenThread Joiner and ETS commissioning.
-To join the Thread network and commission the device with ETS, follow the :ref:`knx_iot_quickstart`.
+The default configuration uses the OpenThread Joiner and KNX commissioning.
+To join the Thread network and commission the device with ETS or the KNX IoT Point API Configuration Client, follow the :ref:`knx_iot_quickstart`.
 
-For a local test without ETS or a Thread Commissioner, build both samples with the hardcoded KNX and Thread profiles:
+For a local test without a KNX commissioning tool or a Thread Commissioner, build both samples with the hardcoded KNX and Thread profiles:
 
 .. code-block:: console
 
@@ -89,7 +89,7 @@ User interface
          Short press toggles KNX programming mode.
          Use it after the device has attached to a Thread network (**LED 0** steadily lit).
          Hold for six seconds to perform a KNX factory reset.
-         Available only with ETS commissioning (:option:`CONFIG_KNX_ETS_COMMISSIONING`).
+         Available only with the :option:`CONFIG_KNX_MAC_COMMISSIONING` Kconfig option enabled.
 
       Button 2 and Button 3:
          Send the inverse of the reported light state (``ioo``) of the corresponding channel on the ``soo`` datapoint to the bound groups.
