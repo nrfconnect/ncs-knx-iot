@@ -12,7 +12,7 @@ This page explains the standard KNX IoT commissioning flow.
 For more information, see `KNX IoT device bootstrapping`_.
 
 .. note::
-   For how the |addon| implements commissioning, including Thread commissioning, ETS commissioning, and the development-only hardcoded commissioning, see :ref:`knx_iot_addon_commissioning`.
+   For how the |addon| implements commissioning, including Thread commissioning, KNX commissioning with ETS or another MaC, and the development-only hardcoded commissioning, see :ref:`knx_iot_addon_commissioning`.
 
 The Management and Commissioning Client
 ***************************************

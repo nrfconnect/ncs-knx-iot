@@ -54,6 +54,47 @@ While a datapoint is still waiting, ``knx_datapoint_init_read_pending()`` return
 The stack applies a response only if the group object also has the Update (U) and Write (W) flags set.
 Otherwise, the response is ignored, the requests are resent until the retries run out, and ``on_init_read`` reports that no value was received.
 
+.. _knx_iot_software_update:
+
+Software update
+***************
+
+The integration library implements the KNX IoT software update (``swu``) functional block on top of the `MCUboot`_ bootloader.
+It is enabled with the :option:`CONFIG_KNX_SWU` Kconfig option, which is enabled by default when the application is built with MCUboot.
+Without MCUboot, the device rejects every software update block.
+For an overview of KNX IoT software update, see :ref:`knx_iot_swu`.
+To test a software update with the samples, see :ref:`knx_iot_swu_testing`.
+
+A software update is handled as follows:
+
+#. The Software Update Manager pushes a signed MCUboot image of the application to the ``a/swu`` resource.
+   The library writes the received blocks to the secondary slot through the `DFU target`_ library, in buffers of :option:`CONFIG_KNX_SWU_WRITE_BUFFER_SIZE` bytes.
+#. The Software Update Manager sends the ``swu/update`` request.
+   The device reboots after the deferral time that it requests, but not earlier than :option:`CONFIG_KNX_SWU_APPLY_MIN_DELAY` seconds, so that the response is sent before the reboot.
+#. MCUboot verifies the signature of the new image before it installs it, and discards an image that fails the check.
+#. After the reboot, the library compares the version of the running image with the version of the requested image.
+   It sets ``swu/result`` to success and ``swu/lastupdate`` to ``osv-true`` if they match, or reports a failed update if MCUboot rejected the image.
+   In the swap modes, the library also confirms the running image, so that MCUboot does not revert it on the next reset.
+
+The firmware version reported by the device is the version of the running MCUboot image.
+The samples set it in their :file:`VERSION` file.
+The hardware reference reported by the device (``swu/hwref``) is set with the ``hw_ref`` member of ``knx_identity_t``, as 16 uppercase hexadecimal characters.
+
+Bootloader configuration in the samples
+=======================================
+
+The samples enable MCUboot through `Sysbuild`_ in their :file:`sysbuild.conf` file, so every sample variant supports software update.
+They use the following configuration:
+
+* The partition layouts are defined in devicetree, in the :file:`dts/knx_iot/` directory.
+  Both application slots are placed in the internal non-volatile memory.
+* MCUboot runs in the overwrite-only mode and accepts LZMA2-compressed update images, so that the secondary slot fits in the internal non-volatile memory.
+  For more information, see `MCUboot image compression`_.
+  In this mode, MCUboot copies the new image over the primary slot, and the previous image cannot be restored.
+  The swap modes do not support compressed images, so they need a different partition layout with a larger secondary slot, which increases the memory footprint.
+* The build signs the application with the MCUboot development key.
+  For production, set the ``SB_CONFIG_BOOT_SIGNATURE_KEY_FILE`` sysbuild Kconfig option to your own private key.
+
 Board user interface
 ********************
 

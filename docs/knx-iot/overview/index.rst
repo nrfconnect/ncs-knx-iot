@@ -14,4 +14,5 @@ Use the pages below to explore the protocol, architecture, and runtime behavior.
    device_model
    group_communication
    commissioning
+   software_update
    security

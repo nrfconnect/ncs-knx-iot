@@ -74,9 +74,6 @@ The device uses the following identity:
 
 The device runs as a router-capable Full Thread Device (FTD) with device power management disabled, so it stays reachable during the tests.
 
-.. note::
-   The sample does not support software updates.
-
 User interface
 **************
 
@@ -180,6 +177,8 @@ To prepare the device for the certification tests, complete the following steps:
       knx_iot qr_code
 
 #. Run the KNX IoT certification test template in EITT.
+
+To test a software update of the sample, see :ref:`knx_iot_swu_testing`.
 
 Dependencies
 ************

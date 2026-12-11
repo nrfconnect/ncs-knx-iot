@@ -52,9 +52,9 @@ typedef void (*knx_board_system_button_handler_t)(void);
 struct knx_board_system_handlers {
 	knx_board_system_button_handler_t thread_joiner;
 	knx_board_system_button_handler_t thread_factory_reset;
-	/** Used only with CONFIG_KNX_ETS_COMMISSIONING. */
+	/** Used only with CONFIG_KNX_MAC_COMMISSIONING. */
 	knx_board_system_button_handler_t programming_mode;
-	/** Used only with CONFIG_KNX_ETS_COMMISSIONING. */
+	/** Used only with CONFIG_KNX_MAC_COMMISSIONING. */
 	knx_board_system_button_handler_t knx_factory_reset;
 };
 

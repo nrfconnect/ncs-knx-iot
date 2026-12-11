@@ -67,6 +67,11 @@ The following table indicates the software maturity levels of the support for ea
            - Experimental
            - Experimental
            - Experimental
+         * - **Software update (PUSH) with MCUboot**
+           - Experimental
+           - Experimental
+           - Experimental
+           - Experimental
          * - **IPv6 transport over Wi-Fi or Ethernet**
            - --
            - --

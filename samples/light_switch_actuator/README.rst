@@ -54,8 +54,8 @@ For more information, see :ref:`knx_iot_datapoint_persistence` and :ref:`knx_iot
 Commissioning
 =============
 
-The default configuration uses the OpenThread Joiner and ETS commissioning.
-To join the Thread network and commission the device with ETS, follow the :ref:`knx_iot_quickstart`.
+The default configuration uses the OpenThread Joiner and KNX commissioning.
+To join the Thread network and commission the device with ETS or the KNX IoT Point API Configuration Client, follow the :ref:`knx_iot_quickstart`.
 
 For a local test without ETS or a Thread Commissioner, build both samples with the hardcoded KNX and Thread profiles:
 
@@ -91,7 +91,7 @@ Button 1:
    Short press toggles KNX programming mode.
    Use it after the device has attached to a Thread network (**LED 0** steadily lit).
    Hold for six seconds to perform a KNX factory reset.
-   Available only with ETS commissioning (:option:`CONFIG_KNX_ETS_COMMISSIONING`).
+   Available only with the :option:`CONFIG_KNX_MAC_COMMISSIONING` Kconfig option enabled.
 
 Configuration
 *************
@@ -180,6 +180,8 @@ After commissioning both devices with ETS as described in the :ref:`knx_iot_quic
    When using ETS, the second channel must be linked in the ETS project.
 #. Press **Button 2** on the sensor kit to turn on **LED 2** on the actuator kit, and then reset the actuator kit.
 #. Observe that **LED 2** on the actuator kit lights up again after the actuator restarts.
+
+To test a software update of the sample, see :ref:`knx_iot_swu_testing`.
 
 Dependencies
 ************

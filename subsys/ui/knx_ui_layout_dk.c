@@ -12,7 +12,7 @@
  *   Button 0  Thread actions         Button 1  KNX actions
  *   Button 2  application input 1    Button 3  application input 2
  *
- * Button 1 is active only with CONFIG_KNX_ETS_COMMISSIONING.
+ * Button 1 is active only with CONFIG_KNX_MAC_COMMISSIONING.
  */
 
 #include "knx_ui_layout.h"
@@ -35,7 +35,7 @@ static const struct knx_ui_binding bindings[] = {
 		.short_action = KNX_UI_ACTION_THREAD_JOIN,
 		.long_action = KNX_UI_ACTION_THREAD_FACTORY_RESET,
 	},
-#if defined(CONFIG_KNX_ETS_COMMISSIONING)
+#if defined(CONFIG_KNX_MAC_COMMISSIONING)
 	{
 		.button = DK_BTN2,
 		.states = KNX_UI_STATES_ALL,

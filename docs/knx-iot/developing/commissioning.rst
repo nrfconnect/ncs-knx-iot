@@ -27,19 +27,20 @@ For development without a Commissioner, the samples provide two options for Thre
 
 In installations configured with ETS, a manufacturer-specific Thread Border Router Device Configuration App can configure the Thread Border Router, the Thread subsystem, and device assignment to the Thread network.
 
-ETS commissioning
+MaC commissioning
 *****************
 
-By default, the :ref:`knx_iot_samples` are commissioned with the `ETS tool`_.
-ETS identifies devices by their serial number, so it can find an uncommissioned device without programming mode enabled.
-Each device in the same ETS project needs a unique serial number, which is set with the :option:`CONFIG_KNX_SERIAL_NUMBER` Kconfig option.
+By default, the :ref:`knx_iot_samples` are commissioned by a Management and Commissioning Client (MaC), such as the `ETS tool`_ or the :ref:`knx_iot_tools_configuration_client`.
+This mode is enabled with the :option:`CONFIG_KNX_MAC_COMMISSIONING` Kconfig option.
+A MaC identifies devices by their serial number, so it can find an uncommissioned device without programming mode enabled.
+Each device in the same installation needs a unique serial number, which is set with the :option:`CONFIG_KNX_SERIAL_NUMBER` Kconfig option.
 Programming mode is not enabled automatically; it can be enabled with the corresponding board button or from the shell.
 For step-by-step instructions, see the :ref:`knx_iot_quickstart`.
 
 Hardcoded commissioning
 ***********************
 
-For development and testing without ETS, the |addon| also provides *hardcoded commissioning*, enabled with the :option:`CONFIG_KNX_HARDCODED_COMMISSIONING` Kconfig option.
+For development and testing without a MaC, the |addon| also provides *hardcoded commissioning*, enabled with the :option:`CONFIG_KNX_HARDCODED_COMMISSIONING` Kconfig option.
 The samples enable it with the :file:`samples/common/overlay-knx-hardcoded.conf` configuration file.
 Combined with :file:`samples/common/overlay-thread-hardcoded.conf`, it lets devices exchange KNX messages without ETS or a Thread Commissioner.
 
