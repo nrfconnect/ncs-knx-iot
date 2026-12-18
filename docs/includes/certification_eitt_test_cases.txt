@@ -1,0 +1,588 @@
+.. rubric:: 5.1. Discovery
+.. list-table::
+   :header-rows: 1
+   :widths: 28 22 20
+
+   * - Test case
+     - Conformance
+     - Result
+   * - 5.1.1.1
+     - Mandatory
+     - Pass
+   * - 5.1.1.2
+     - Mandatory
+     - Pass
+   * - 5.1.1.3
+     - Mandatory
+     - Pass
+   * - 5.1.1.3b
+     - Mandatory
+     - Pass
+   * - 5.1.1.3c
+     - Mandatory
+     - Pass
+   * - 5.1.1.3d
+     - Mandatory
+     - Pass
+   * - 5.1.1.3e
+     - Mandatory
+     - Pass
+   * - 5.1.1.4
+     - Mandatory
+     - Pass
+   * - 5.1.1.4b
+     - Mandatory
+     - Pass
+   * - 5.1.1.4c
+     - Mandatory
+     - Pass
+   * - 5.1.1.4d
+     - Mandatory
+     - Pass
+   * - 5.1.1.4e
+     - Mandatory
+     - Pass
+   * - 5.1.1.5
+     - Mandatory
+     - Pass
+   * - 5.1.1.5b
+     - Mandatory
+     - Pass
+   * - 5.1.1.5c
+     - Mandatory
+     - Pass
+   * - 5.1.1.5d
+     - Mandatory
+     - Pass
+   * - 5.1.1.6
+     - Mandatory
+     - Pass
+   * - 5.1.1.6b
+     - Mandatory
+     - Pass
+   * - 5.1.1.6c
+     - Mandatory
+     - Pass
+   * - 5.1.1.6d
+     - Mandatory
+     - Pass
+   * - 5.1.1.6e
+     - Mandatory
+     - Pass
+   * - 5.1.1.6f
+     - Mandatory
+     - Pass
+   * - 5.1.1.7
+     - Mandatory
+     - Pass
+   * - 5.1.1.7b
+     - Mandatory
+     - Pass
+   * - 5.1.1.7c
+     - Mandatory
+     - Pass
+   * - 5.1.1.7d
+     - Mandatory
+     - Pass
+   * - 5.1.1.7e
+     - Mandatory
+     - Pass
+   * - 5.1.1.7f
+     - Mandatory
+     - Pass
+   * - 5.1.1.7g
+     - Mandatory
+     - Pass
+   * - 5.1.1.7h
+     - Mandatory
+     - Pass
+   * - 5.1.1.8
+     - Mandatory
+     - Pass
+   * - 5.1.1.9a
+     - Mandatory
+     - Pass
+   * - 5.1.1.9b
+     - Mandatory
+     - Pass
+   * - 5.1.1.9c
+     - Mandatory
+     - Pass
+   * - 5.1.2.1
+     - Mandatory
+     - Pass
+   * - 5.1.2.2
+     - Mandatory
+     - Pass
+   * - 5.1.2.3
+     - Mandatory
+     - Pass
+   * - 5.1.2.3a
+     - Mandatory
+     - Pass
+   * - 5.1.2.3b
+     - Mandatory
+     - Pass
+   * - 5.1.2.4
+     - Mandatory
+     - Pass
+   * - 5.1.2.5a
+     - Mandatory
+     - Pass
+   * - 5.1.2.5b
+     - Mandatory
+     - Pass
+
+.. rubric:: 5.2. /.well-known/knx
+.. list-table::
+   :header-rows: 1
+   :widths: 28 22 20
+
+   * - Test case
+     - Conformance
+     - Result
+   * - 5.2.1.1
+     - Mandatory
+     - Pass
+   * - 5.2.2.1
+     - Mandatory
+     - Pass
+   * - 5.2.2.2
+     - Mandatory
+     - Pass
+   * - 5.2.2.3
+     - Mandatory
+     - Pass
+   * - 5.2.3.1
+     - Mandatory
+     - Pass
+   * - 5.2.3.1b
+     - Mandatory
+     - Pass
+   * - 5.2.3.2
+     - Mandatory
+     - Pass
+   * - 5.2.4.1
+     - Mandatory
+     - Pass
+   * - 5.2.4.1b
+     - Mandatory
+     - Pass
+   * - 5.2.4.1c
+     - Mandatory
+     - Pass
+   * - 5.2.4.2
+     - Mandatory
+     - Pass
+   * - 5.2.4.3
+     - Mandatory
+     - Pass
+   * - 5.2.5.1
+     - Mandatory
+     - Pass
+   * - 5.2.6.1
+     - Mandatory
+     - Pass
+   * - 5.2.7.1
+     - Mandatory
+     - Pass
+   * - 5.2.7.1b
+     - Mandatory
+     - Pass
+   * - 5.2.8.1
+     - Mandatory
+     - Pass
+   * - 5.2.9.1
+     - Mandatory
+     - Pass
+
+.. rubric:: 5.3. Security
+.. list-table::
+   :header-rows: 1
+   :widths: 28 22 20
+
+   * - Test case
+     - Conformance
+     - Result
+   * - 5.3.1.1
+     - Mandatory
+     - Pass
+   * - 5.3.1.2
+     - Mandatory
+     - Pass
+   * - 5.3.1.2b
+     - Mandatory
+     - Pass
+   * - 5.3.1.3
+     - Mandatory
+     - Pass
+   * - 5.3.1.4a
+     - Mandatory
+     - Pass
+   * - 5.3.1.4d
+     - Mandatory
+     - Pass
+   * - 5.3.4.1
+     - Mandatory
+     - Pass
+   * - 5.3.8.1
+     - Mandatory
+     - Pass
+   * - 5.3.8.1b
+     - Mandatory
+     - Pass
+   * - 5.3.8.1c
+     - Mandatory
+     - Pass
+   * - 5.3.8.1d
+     - Mandatory
+     - Pass
+   * - 5.3.8.1e
+     - Mandatory
+     - Pass
+   * - 5.3.8.1f
+     - Mandatory
+     - Pass
+   * - 5.3.8.2
+     - Mandatory
+     - Pass
+   * - 5.3.8.3
+     - Mandatory
+     - Pass
+   * - 5.3.8.4
+     - Mandatory
+     - Pass
+   * - 5.3.8.5
+     - Mandatory
+     - Pass
+   * - 5.3.8.6
+     - Mandatory
+     - Pass
+   * - 5.3.9.1
+     - Mandatory
+     - Pass
+   * - 5.3.9.3a
+     - Mandatory
+     - Pass
+   * - 5.3.9.3b
+     - Mandatory
+     - Pass
+   * - 5.3.10.1
+     - Mandatory
+     - Pass
+   * - 5.3.10.2a
+     - Mandatory
+     - Pass
+   * - 5.3.10.2b
+     - Mandatory
+     - Pass
+   * - 5.3.11.1
+     - Mandatory
+     - Pass
+   * - 5.3.12.1
+     - Mandatory
+     - Pass
+   * - 5.3.13.1
+     - Mandatory
+     - Pass
+   * - 5.3.14.1
+     - Optional
+     - Pass
+   * - 5.3.15.1
+     - Mandatory
+     - Pass
+   * - 5.3.16.1
+     - Mandatory
+     - Pass
+   * - 5.3.17.1
+     - Mandatory
+     - Pass
+   * - 5.3.17.3
+     - Mandatory
+     - Pass
+   * - 5.3.17.4
+     - Mandatory
+     - Pass
+   * - 5.3.17.5
+     - Mandatory
+     - Pass
+   * - 5.3.17.6
+     - Mandatory
+     - Pass
+   * - 5.3.17.7
+     - Mandatory
+     - Pass
+   * - 5.3.17.8
+     - Mandatory
+     - Pass
+   * - 5.3.18.1
+     - Mandatory
+     - Pass
+   * - 5.3.19.1
+     - Mandatory
+     - Pass
+   * - 5.3.19.2
+     - Mandatory
+     - Pass
+   * - 5.3.19.6
+     - Mandatory
+     - Pass
+   * - 5.3.20.1
+     - Mandatory
+     - Pass
+
+.. rubric:: 5.4. Messaging
+.. list-table::
+   :header-rows: 1
+   :widths: 28 22 20
+
+   * - Test case
+     - Conformance
+     - Result
+   * - 5.4.1.1
+     - Mandatory
+     - Pass
+   * - 5.4.1.2
+     - Mandatory
+     - Pass
+   * - 5.4.1.3
+     - Mandatory
+     - Pass
+   * - 5.4.1.4
+     - Mandatory
+     - Pass
+   * - 5.4.1.5
+     - Mandatory
+     - Pass
+   * - 5.4.1.6
+     - Mandatory
+     - Pass
+   * - 5.4.1.7
+     - Mandatory
+     - Pass
+   * - 5.4.1.8
+     - Mandatory
+     - Pass
+   * - 5.4.1.9
+     - Mandatory
+     - Pass
+   * - 5.4.1.10
+     - Mandatory
+     - Pass
+   * - 5.4.1.11
+     - Mandatory
+     - Pass
+   * - 5.4.1.12
+     - Mandatory
+     - Pass
+   * - 5.4.1.13
+     - Mandatory
+     - Pass
+   * - 5.4.1.14
+     - Mandatory
+     - Pass
+   * - 5.4.1.15
+     - Mandatory
+     - Pass
+   * - 5.4.2.1
+     - Optional
+     - Pass
+   * - 5.4.2.2
+     - Optional
+     - Pass
+   * - 5.4.2.2b
+     - Optional
+     - Pass
+   * - 5.4.2.2c
+     - Optional
+     - Pass
+   * - 5.4.2.2e
+     - Optional
+     - Pass
+   * - 5.4.2.3
+     - Optional
+     - Pass
+
+.. rubric:: 5.5. Function point tables
+.. list-table::
+   :header-rows: 1
+   :widths: 28 22 20
+
+   * - Test case
+     - Conformance
+     - Result
+   * - 5.5.1.1
+     - Mandatory
+     - Pass
+   * - 5.5.1.2
+     - Mandatory
+     - Pass
+   * - 5.5.1.3
+     - Mandatory
+     - Pass
+   * - 5.5.1.4
+     - Mandatory
+     - Pass
+   * - 5.5.1.5
+     - Mandatory
+     - Pass
+   * - 5.5.1.6
+     - Mandatory
+     - Pass
+   * - 5.5.1.7
+     - Mandatory
+     - Pass
+   * - 5.5.1.8
+     - Mandatory
+     - Pass
+   * - 5.5.1.9
+     - Mandatory
+     - Pass
+   * - 5.5.1.9b
+     - Mandatory
+     - Pass
+   * - 5.5.2.1
+     - Mandatory
+     - Pass
+   * - 5.5.3.1
+     - Mandatory
+     - Pass
+   * - 5.5.4.1
+     - Mandatory
+     - Pass
+   * - 5.5.5.1
+     - Mandatory
+     - Pass
+   * - 5.5.5.3
+     - Mandatory
+     - Pass
+   * - 5.5.5.4
+     - Mandatory
+     - Pass
+   * - 5.5.5.5
+     - Mandatory
+     - Pass
+   * - 5.5.5.5a
+     - Mandatory
+     - Pass
+   * - 5.5.5.5b
+     - Mandatory
+     - Pass
+   * - 5.5.5.6
+     - Mandatory
+     - Pass
+   * - 5.5.5.7a
+     - Mandatory
+     - Pass
+   * - 5.5.5.8a
+     - Mandatory
+     - Pass
+   * - 5.5.6.1
+     - Mandatory
+     - Pass
+   * - 5.5.7.1
+     - Mandatory
+     - Pass
+   * - 5.5.8.1
+     - Mandatory
+     - Pass
+   * - 5.5.9.1
+     - Mandatory
+     - Pass
+   * - 5.5.9.3
+     - Mandatory
+     - Pass
+   * - 5.5.9.4
+     - Mandatory
+     - Pass
+   * - 5.5.9.6
+     - Mandatory
+     - Pass
+   * - 5.5.9.7a
+     - Mandatory
+     - Pass
+   * - 5.5.9.8a
+     - Mandatory
+     - Pass
+   * - 5.5.10.1
+     - Mandatory
+     - Pass
+   * - 5.5.11.1
+     - Mandatory
+     - Pass
+   * - 5.5.12.1
+     - Mandatory
+     - Pass
+   * - 5.5.12.2
+     - Mandatory
+     - Pass
+
+.. rubric:: 5.6. Application Program Object Resource
+.. list-table::
+   :header-rows: 1
+   :widths: 28 22 20
+
+   * - Test case
+     - Conformance
+     - Result
+   * - 5.6.1.1
+     - Mandatory
+     - Pass
+   * - 5.6.1.2
+     - Mandatory
+     - Pass
+   * - 5.6.1.3
+     - Mandatory
+     - Pass
+   * - 5.6.1.4
+     - Mandatory
+     - Pass
+   * - 5.6.2.1
+     - Mandatory
+     - Pass
+   * - 5.6.3.1
+     - Mandatory
+     - Pass
+   * - 5.6.4.1
+     - Mandatory
+     - Pass
+
+.. rubric:: 5.7. Functional Blocks
+.. list-table::
+   :header-rows: 1
+   :widths: 28 22 20
+
+   * - Test case
+     - Conformance
+     - Result
+   * - 5.7.1.1
+     - Mandatory
+     - Pass
+   * - 5.7.2.1
+     - Mandatory
+     - Pass
+
+.. rubric:: 5.8. Parameter and Diagnostic Property Resource
+.. list-table::
+   :header-rows: 1
+   :widths: 28 22 20
+
+   * - Test case
+     - Conformance
+     - Result
+   * - 5.8.1.1
+     - Mandatory
+     - Pass
+   * - 5.8.2.1
+     - Mandatory
+     - Pass
+   * - 5.8.3.1
+     - Mandatory
+     - Pass
+   * - 5.8.3.2
+     - Mandatory
+     - Pass
+   * - 5.8.4.1
+     - Mandatory
+     - Pass
+

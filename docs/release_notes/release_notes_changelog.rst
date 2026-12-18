@@ -14,7 +14,10 @@ Changelog
 Added:
 
    * KNX IoT software update with the MCUboot bootloader (:option:`CONFIG_KNX_SWU`).
-     For more information, see :ref:`knx_iot_software_update`.
+     For more information, see :ref:`knx_iot_swu` and :ref:`knx_iot_software_update`.
+   * The :ref:`knx_iot_tools` page under Developing, listing ETS, EITT, the KNX IoT Point API Configuration Client, and Thread tools used with the add-on.
+   * The :ref:`knx_iot_certification` overview page, covering KNX certification, the certification process, and stack versus product certification for KNX IoT.
+   * The :ref:`knx_iot_swu` overview page, describing software update modes, the KNX firmware package, SWU resources, and the update flow.
    * The :file:`scripts/make_knxfwp.py` script, which creates KNX firmware packages (:file:`.knxfwp`) for testing software update with the KNX IoT Point API Configuration Client during development.
    * MCUboot to all variants of the :ref:`knx_iot_samples`, in the overwrite-only mode with LZMA2-compressed update images.
      The partition layouts are defined in devicetree in the :file:`dts/knx_iot/` directory.
@@ -24,6 +27,8 @@ Added:
 
 Updated:
 
+   * Documentation for commissioning and security to describe the Management Client (MaC) role independently of ETS.
+   * The :ref:`knx_iot_quickstart` guide with Configuration Client commissioning tabs and the :ref:`knx_iot_swu_testing` procedure for updating a sample over KNX IoT software update.
    * The KNX IoT Point API stack to a newer revision.
      For information about adapting applications, see the :ref:`KNX IoT migration guide <knx_iot_migration>`.
    * The firmware version reported by the samples is now taken from the :file:`VERSION` file of each sample, so it matches the MCUboot image version.

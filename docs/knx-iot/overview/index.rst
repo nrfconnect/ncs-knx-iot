@@ -16,3 +16,4 @@ Use the pages below to explore the protocol, architecture, and runtime behavior.
    commissioning
    software_update
    security
+   certification

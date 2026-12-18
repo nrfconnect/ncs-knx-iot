@@ -39,6 +39,9 @@
 
 .. _`MyKNX`: https://my.knx.org/en/index
 .. _`KNX Association`: https://www.knx.org/
+.. _`KNX Certified Devices`: https://www.knx.org/devices
+.. _`KNX IoT certification introduction`: https://buildwithknxiot.knx.org/public-projects/knx-iot-docs/certification/introduction/
+.. _`KNX IoT certification process`: https://buildwithknxiot.knx.org/public-projects/knx-iot-docs/certification/iot-certification-process/
 .. _`What is KNX`: https://www.knx.org/knx-en/for-professionals/What-is-KNX/A-brief-introduction/
 .. _`ETS tool`: https://www.knx.org/what-ets
 .. _`KNX firmware update documentation`: https://support.knx.org/hc/en-us/sections/37451289964306-Firmware-Update

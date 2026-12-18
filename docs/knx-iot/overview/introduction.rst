@@ -21,6 +21,7 @@ Traditionally, KNX devices communicate over dedicated media, most commonly Twist
 Regardless of the medium, KNX reuses the same application concepts: devices expose standardized *functional blocks* and *datapoints*, and they exchange values by writing to shared *group addresses*.
 
 For a general introduction to the standard, see `What is KNX`_ and the `KNX Association`_ website.
+For KNX IoT certification, see :ref:`knx_iot_certification`.
 
 What is KNX IoT
 ***************
